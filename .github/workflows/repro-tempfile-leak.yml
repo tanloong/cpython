@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  gists: write
 
 jobs:
   repro:
@@ -70,4 +71,21 @@ jobs:
 
       - name: tmate debug session
         if: always()
+        id: tmate
         uses: mxschmitt/action-tmate@v3
+        with:
+          detached: true
+
+      - name: Publish SSH info
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "ssh-command: ${{ steps.tmate.outputs.ssh-command }}"
+          echo "ssh-address: ${{ steps.tmate.outputs.ssh-address }}"
+          printf '%s\n' "${{ steps.tmate.outputs.ssh-command }}" > /tmp/sshcmd.txt
+          gh gist create /tmp/sshcmd.txt --public --desc "tmate SSH for gh-158933 repro run ${{ github.run_id }}"
+
+      - name: Keep session alive
+        if: always()
+        run: sleep 3600
