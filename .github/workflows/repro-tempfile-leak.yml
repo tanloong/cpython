@@ -8,7 +8,7 @@ on:
 
 permissions:
   contents: read
-  gists: write
+  contents: write
 
 jobs:
   repro:
@@ -78,13 +78,13 @@ jobs:
 
       - name: Publish SSH info
         if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          echo "ssh-command: ${{ steps.tmate.outputs.ssh-command }}"
-          echo "ssh-address: ${{ steps.tmate.outputs.ssh-address }}"
-          printf '%s\n' "${{ steps.tmate.outputs.ssh-command }}" > /tmp/sshcmd.txt
-          gh gist create /tmp/sshcmd.txt --public --desc "tmate SSH for gh-158933 repro run ${{ github.run_id }}"
+          printf '%s\n' "${{ steps.tmate.outputs.ssh-command }}" > tmate-ssh.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add tmate-ssh.txt
+          git commit -m "chore: publish tmate SSH [skip ci]" || true
+          git push origin HEAD:gha-repro-tmate-20261130
 
       - name: Keep session alive
         if: always()
