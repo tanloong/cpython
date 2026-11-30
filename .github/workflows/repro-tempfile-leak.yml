@@ -1,4 +1,4 @@
-name: Repro gh-158933 temp file leak
+name: Repro gh-158933 temp file leak (oversubscribed)
 
 on:
   workflow_dispatch:
@@ -7,7 +7,7 @@ on:
       - gha-repro-tmate-20261130
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   repro:
@@ -26,14 +26,22 @@ jobs:
           ./configure --disable-gil
           make -j2
           ./python -c 'import sys; print("gil_enabled:", sys._is_gil_enabled())'
+          echo "CPU count: $(nproc)"
 
-      - name: Reproduce warning
+      - name: Reproduce warning (oversubscribed)
         run: |
           mkdir -p /tmp/gha-repro
+          echo "nproc=$(nproc)"
+          pids=""
+          for i in $(seq 1 16); do
+            (while :; do :; done) >/dev/null 2>&1 &
+            pids="$pids $!"
+          done
+          echo "load pids:$pids"
           found=0
           for i in $(seq 1 20); do
-            echo "=== main_handling $i ==="
-            ./python -m test -j2 test.test_multiprocessing_main_handling > /tmp/gha-repro/main_$i.log 2>&1 || true
+            echo "=== main_handling -j12 $i ==="
+            ./python -m test -j12 test.test_multiprocessing_main_handling > /tmp/gha-repro/main_$i.log 2>&1 || true
             if grep -q "leaked temporary files" /tmp/gha-repro/main_$i.log; then
               echo "FOUND main_handling iteration $i"
               grep "leaked temporary files" /tmp/gha-repro/main_$i.log
@@ -42,8 +50,8 @@ jobs:
             fi
           done
           for i in $(seq 1 15); do
-            echo "=== test_manager $i ==="
-            ./python -m test -j2 test.test_multiprocessing_spawn.test_manager > /tmp/gha-repro/mgr_$i.log 2>&1 || true
+            echo "=== test_manager -j12 $i ==="
+            ./python -m test -j12 test.test_multiprocessing_spawn.test_manager > /tmp/gha-repro/mgr_$i.log 2>&1 || true
             if grep -q "leaked temporary files" /tmp/gha-repro/mgr_$i.log; then
               echo "FOUND test_manager iteration $i"
               grep "leaked temporary files" /tmp/gha-repro/mgr_$i.log
@@ -51,8 +59,21 @@ jobs:
               break
             fi
           done
-          echo "=== full suite -j4 ==="
-          ./python -m test -j4 --fail-env-changed --timeout=900 > /tmp/gha-repro/full.log 2>&1 || true
+          for i in $(seq 1 4); do
+            echo "=== combined -j16 $i ==="
+            ./python -m test -j16 --fail-env-changed --timeout=900 \
+              test.test_multiprocessing_spawn \
+              test.test_multiprocessing_forkserver \
+              test.test_multiprocessing_main_handling > /tmp/gha-repro/comb_$i.log 2>&1 || true
+            if grep -q "leaked temporary files" /tmp/gha-repro/comb_$i.log; then
+              echo "FOUND combined iteration $i"
+              grep "leaked temporary files" /tmp/gha-repro/comb_$i.log
+              found=1
+              break
+            fi
+          done
+          echo "=== full suite -j8 ==="
+          ./python -m test -j8 --fail-env-changed --timeout=900 > /tmp/gha-repro/full.log 2>&1 || true
           if grep -q "leaked temporary files" /tmp/gha-repro/full.log; then
             echo "FOUND full suite"
             grep "leaked temporary files" /tmp/gha-repro/full.log
@@ -60,6 +81,7 @@ jobs:
           fi
           echo "found=$found"
           tail -20 /tmp/gha-repro/full.log
+          kill $pids 2>/dev/null || true
 
       - name: Upload logs
         if: always()
@@ -67,24 +89,3 @@ jobs:
         with:
           name: repro-logs
           path: /tmp/gha-repro/*.log
-
-      - name: tmate debug session
-        if: always()
-        id: tmate
-        uses: mxschmitt/action-tmate@v3
-        with:
-          detached: true
-
-      - name: Publish SSH info
-        if: always()
-        run: |
-          printf '%s\n' "${{ steps.tmate.outputs.ssh-command }}" > tmate-ssh.txt
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add tmate-ssh.txt
-          git commit -m "chore: publish tmate SSH [skip ci]" || true
-          git push origin HEAD:gha-repro-tmate-20261130
-
-      - name: Keep session alive
-        if: always()
-        run: sleep 3600
