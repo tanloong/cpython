@@ -1,0 +1,70 @@
+name: Repro gh-158933 temp file leak
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  repro:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build deps
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q build-essential python3
+
+      - name: Build free-threading CPython
+        run: |
+          ./configure --disable-gil
+          make -j2
+          ./python -c 'import sys; print("gil_enabled:", sys._is_gil_enabled())'
+
+      - name: Reproduce warning
+        run: |
+          mkdir -p /tmp/gha-repro
+          found=0
+          for i in $(seq 1 20); do
+            echo "=== main_handling $i ==="
+            ./python -m test -j2 test.test_multiprocessing_main_handling > /tmp/gha-repro/main_$i.log 2>&1 || true
+            if grep -q "leaked temporary files" /tmp/gha-repro/main_$i.log; then
+              echo "FOUND main_handling iteration $i"
+              grep "leaked temporary files" /tmp/gha-repro/main_$i.log
+              found=1
+              break
+            fi
+          done
+          for i in $(seq 1 15); do
+            echo "=== test_manager $i ==="
+            ./python -m test -j2 test.test_multiprocessing_spawn.test_manager > /tmp/gha-repro/mgr_$i.log 2>&1 || true
+            if grep -q "leaked temporary files" /tmp/gha-repro/mgr_$i.log; then
+              echo "FOUND test_manager iteration $i"
+              grep "leaked temporary files" /tmp/gha-repro/mgr_$i.log
+              found=1
+              break
+            fi
+          done
+          echo "=== full suite -j4 ==="
+          ./python -m test -j4 --fail-env-changed --timeout=900 > /tmp/gha-repro/full.log 2>&1 || true
+          if grep -q "leaked temporary files" /tmp/gha-repro/full.log; then
+            echo "FOUND full suite"
+            grep "leaked temporary files" /tmp/gha-repro/full.log
+            found=1
+          fi
+          echo "found=$found"
+          tail -20 /tmp/gha-repro/full.log
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: repro-logs
+          path: /tmp/gha-repro/*.log
+
+      - name: tmate debug session
+        if: always()
+        uses: mxschmitt/action-tmate@v3
