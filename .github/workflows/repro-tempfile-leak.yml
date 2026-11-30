@@ -2,6 +2,9 @@ name: Repro gh-158933 temp file leak
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - gha-repro-tmate-20261130
 
 permissions:
   contents: read
