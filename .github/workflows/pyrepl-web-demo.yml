@@ -1,0 +1,79 @@
+name: PyREPL web demo
+
+# Builds CPython for Emscripten and publishes the PyREPL web example
+# (Platforms/emscripten/web_example_pyrepl_jspi) to GitHub Pages, so that the
+# completion behaviour of this branch can be tried in a browser.
+#
+# Fork-only: this file is not meant to be upstreamed to python/cpython.
+# To refresh the demo, merge the branch with the changes into this branch:
+#
+#     git switch pyrepl-wasm-demo
+#     git merge smartcase-completion
+#     git push
+#
+# The published site is at https://tanloong.github.io/cpython/ and needs a
+# browser with WebAssembly JSPI support (Chrome/Edge 137+).
+
+on:
+  push:
+    branches:
+      - pyrepl-wasm-demo
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pyrepl-web-demo
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Node.js
+        uses: actions/setup-node@v7.0.0
+        with:
+          node-version: '24'
+      - name: Install Python
+        uses: actions/setup-python@v7.0.0
+        with:
+          python-version: '3.x'
+      - name: Install Emscripten
+        run: python3 Platforms/emscripten install-emscripten
+      - name: Configure build Python
+        run: python3 Platforms/emscripten configure-build-python -- --config-cache
+      - name: Make build Python
+        run: python3 Platforms/emscripten make-build-python
+      - name: Make dependencies
+        run: python3 Platforms/emscripten make-dependencies
+      - name: Configure host/Emscripten Python
+        run: python3 Platforms/emscripten configure-host --host-runner node -- --config-cache
+      - name: Make host/Emscripten Python
+        run: python3 Platforms/emscripten make-host
+      - name: Check the web example
+        run: ls -l cross-build/wasm32-emscripten/build/python/web_example_pyrepl_jspi/
+      - name: Setup Pages
+        uses: actions/configure-pages@v6.0.0
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: cross-build/wasm32-emscripten/build/python/web_example_pyrepl_jspi/
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-26.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1
