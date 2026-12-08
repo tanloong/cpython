@@ -1145,6 +1145,97 @@ class TestPyReplFancyCompleter(TestCase):
         self.assertNotIn("banana", menu)
         self.assertNotIn("mro", menu)
 
+    def test_attribute_completion_matches_smartcase(self):
+        class Obj:
+            CamelCase = 1
+
+        namespace = {"obj": Obj}
+        reader = self.prepare_reader(
+            code_to_events("obj.camel\t\n"),
+            namespace,
+            use_colors=False,
+        )
+        self.assertEqual(multiline_input(reader, namespace), "obj.CamelCase")
+
+    def test_attribute_completion_is_case_sensitive_with_uppercase_stem(self):
+        class Obj:
+            camel = 1
+
+        namespace = {"obj": Obj}
+        reader = self.prepare_reader(
+            code_to_events("obj.Camel\t\n"),
+            namespace,
+            use_colors=False,
+        )
+        self.assertEqual(multiline_input(reader, namespace), "obj.Camel")
+
+    def test_import_keyword_does_not_match_case_insensitively(self):
+        # A trailing 'import' keyword must be completed by the module
+        # completer, not by the generic one, where lowercase 'import'
+        # would also match names such as 'ImportError' (smartcase).
+        cases = (
+            ("import\t\n", "import "),
+            ("from types import\t\n", "from types import "),
+        )
+        for code, expected in cases:
+            with self.subTest(code=code):
+                reader = self.prepare_reader(
+                    code_to_events(code), {}, use_colors=False
+                )
+                self.assertEqual(reader.readline(), expected)
+
+    def test_attribute_completion_preserves_typed_stem_case(self):
+        class Obj:
+            CamelCase = 1
+            color = 2
+
+        namespace = {"obj": Obj}
+        reader = self.prepare_reader(
+            code_to_events("obj.c\t\t"), namespace, use_colors=True
+        )
+
+        with self.assertRaises(StopIteration):
+            while True:
+                reader.handle1()
+
+        self.assertEqual("".join(reader.buffer), "obj.c")
+        menu = "\n".join(reader.cmpltn_menu)
+        self.assertIn("CamelCase", menu)
+        self.assertIn("color", menu)
+
+    def test_global_completion_is_case_sensitive(self):
+        # Smartcase only applies to attributes: a plain name is matched
+        # case-sensitively, so keywords keep their spelling.
+        namespace = {"CamelGlobal": 1}
+        reader = self.prepare_reader(
+            code_to_events("camelg\t\n"),
+            namespace,
+            use_colors=False,
+        )
+        self.assertEqual(multiline_input(reader, namespace), "camelg")
+
+    def test_attribute_menu_refinement_matches_smartcase(self):
+        class Obj:
+            Apple = 1
+            apricot = 2
+
+        namespace = {"obj": Obj}
+        reader = self.prepare_reader(
+            code_to_events("obj.\t\ta"),
+            namespace,
+            use_colors=True,
+        )
+
+        with self.assertRaises(StopIteration):
+            while True:
+                reader.handle1()
+
+        self.assertEqual("".join(reader.buffer), "obj.a")
+        self.assertTrue(reader.cmpltn_menu_visible)
+        menu = "\n".join(reader.cmpltn_menu)
+        self.assertIn("Apple", menu)
+        self.assertIn("apricot", menu)
+
     def test_get_completions_sorts_colored_matches_by_visible_text(self):
         console = FakeConsole(iter(()))
         config = ReadlineConfig()
@@ -1368,6 +1459,37 @@ class TestPyReplModuleCompleter(TestCase):
                 reader = self.prepare_reader(events, namespace={})
                 output = reader.readline()
                 self.assertEqual(output, expected)
+
+    def test_module_names_are_matched_case_sensitively(self):
+        completer = ModuleCompleter(namespace={})
+        self.assertTrue(completer.is_suggestion_match("OrderedDict", "Ord"))
+        self.assertFalse(completer.is_suggestion_match("OrderedDict", "ordered"))
+        self.assertFalse(completer.is_suggestion_match("OrderedDict", "ORDER"))
+
+    def test_smartcase_attribute_match(self):
+        completer = ModuleCompleter(namespace={})
+        match = partial(completer.is_suggestion_match, smartcase=True)
+        self.assertTrue(match("OrderedDict", "ordered"))
+        self.assertTrue(match("OrderedDict", "Ordered"))
+        self.assertFalse(match("OrderedDict", "ORDER"))
+
+    def test_smartcase_completions(self):
+        cases = (
+            # A stem without uppercase matches case-insensitively.
+            ("from collections import ordered\t\n",
+             "from collections import OrderedDict"),
+            # An exact case-sensitive stem still matches.
+            ("from collections import Order\t\n",
+             "from collections import OrderedDict"),
+            # An uppercase stem makes the match case-sensitive.
+            ("from collections import ORDER\t\n",
+             "from collections import ORDER"),
+        )
+        for code, expected in cases:
+            with self.subTest(code=code):
+                events = code_to_events(code)
+                reader = self.prepare_reader(events, namespace={})
+                self.assertEqual(reader.readline(), expected)
 
     def test_global_cache(self):
         with (tempfile.TemporaryDirectory() as _dir1,
@@ -1635,6 +1757,7 @@ class TestPyReplModuleCompleter(TestCase):
     def test_parse(self):
         cases = (
             ('import ', (None, '', True)),
+            ('import', (None, None, False)),
             ('import foo', (None, 'foo', False)),
             ('import foo,', (None, '', False)),
             ('import foo, ', (None, '', True)),
@@ -1664,6 +1787,8 @@ class TestPyReplModuleCompleter(TestCase):
             ('from a  .  b  .', ('a.b.', None, False)),
             ('from a.b.c', ('a.b.c', None, False)),
             ('from foo import ', ('foo', '', True)),
+            ('from foo import', ('foo', None, True)),
+            ('from . import', ('.', None, True)),
             ('from foo import a', ('foo', 'a', False)),
             ('from ', ('', None, True)),
             ('from . import a', ('.', 'a', False)),
@@ -1770,6 +1895,9 @@ class TestPyReplModuleCompleter(TestCase):
                     # no match != not an import
                     ("import nope", ([], None), set()),
                     ("improt nope", None, set()),
+                    # a trailing 'import' keyword completes the keyword itself
+                    ("import", (["import "], None), set()),
+                    ("from collections import", (["import "], None), set()),
                     # names sorting
                     ("import col", (["collections", "colorsys"], None), set()),
                     # module auto-import
