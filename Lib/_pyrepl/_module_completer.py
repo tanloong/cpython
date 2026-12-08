@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from itertools import chain
 from tokenize import TokenInfo
 from .fancycompleter import safe_getattr
+from .utils import smart_prefix_match
 
 lazy from types import ModuleType
 lazy from typing import Any, Iterable, Iterator, Mapping
@@ -102,8 +103,10 @@ class ModuleCompleter:
         include_values: bool = True,
     ) -> tuple[list[str], list[Any], CompletionAction | None]:
         if from_name is None:
+            if name is None:
+                # import<tab>: the keyword itself is the only thing left
+                return ["import "], [sys] if include_values else [], None
             # import x.y.z<tab>
-            assert name is not None
             path, prefix = self.get_path_and_prefix(name)
             modules = self.find_modules(path, prefix)
             names = [self.format_completion(path, module) for module in modules]
@@ -234,17 +237,28 @@ class ModuleCompleter:
         # imported with 'import'.
         names = [
             attr_name for attr_name in module_attributes
-            if (self.is_suggestion_match(attr_name, prefix)
+            if (self.is_suggestion_match(attr_name, prefix, smartcase=True)
                 and attr_name.isidentifier())
         ]
         return names, imported_module, None
 
-    def is_suggestion_match(self, module_name: str, prefix: str) -> bool:
+    def is_suggestion_match(
+        self, name: str, prefix: str, *, smartcase: bool = False
+    ) -> bool:
+        """Return whether *name* is a suggestion for *prefix*.
+
+        Module names are matched case-sensitively. Attribute names are
+        matched smartcase-style when *smartcase* is true: a lowercase
+        *prefix* also matches CamelCase class and function names, while a
+        *prefix* containing uppercase characters is case-sensitive.
+        """
         if prefix:
-            return module_name.startswith(prefix)
+            if smartcase:
+                return smart_prefix_match(name, prefix)
+            return name.startswith(prefix)
         # For consistency with attribute completion, which
         # does not suggest private attributes unless requested.
-        return not module_name.startswith("_")
+        return not name.startswith("_")
 
     def iter_submodules(self, parent_modules: list[pkgutil.ModuleInfo]) -> Iterator[pkgutil.ModuleInfo]:
         """Iterate over all submodules of the given parent modules."""
@@ -421,8 +435,20 @@ class ImportParser:
             return self.parse_import()
 
     def parse_import(self) -> Result:
-        if self.code.rstrip().endswith('import') and self.code.endswith(' '):
-            return Result(name='', space_end=True)
+        if self.tokens.peek_string('import'):
+            # Trailing 'import' keyword. The keyword is the only thing left
+            # to complete (no module name was typed yet) when it is not
+            # preceded by a name on the same statement.
+            tok = self.tokens.pop()
+            following = self.tokens.peek()
+            if not (following is None
+                    or following.string == ';'
+                    or following.start[0] < tok.start[0]):
+                raise ParseError('parse_import')
+            if self.code.endswith(' '):
+                return Result(name='', space_end=True)
+            # Let the completion code finish the keyword with a space
+            return Result(name=None, space_end=False)
         if self.tokens.peek_string(','):
             name = ''
         else:
@@ -446,6 +472,10 @@ class ImportParser:
             return Result(from_name=from_name, name='', space_end=space_end)
         if stripped.endswith('from') and space_end:
             return Result(from_name='', space_end=space_end)
+        if self.tokens.peek_string('import'):
+            # 'from foo import' (without the trailing space)
+            self.tokens.pop()
+            return Result(from_name=self.parse_from(), space_end=True)
         if self.tokens.peek_string('(') or self.tokens.peek_string(','):
             from_name = self.parse_empty_from_import()
             return Result(from_name=from_name, name='', space_end=space_end)

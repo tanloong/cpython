@@ -43,6 +43,18 @@ BUILTINS = frozenset({str(name) for name in dir(builtins) if not name.startswith
 COMMANDS = frozenset({"exit", "quit", "copyright", "help", "clear"})
 
 
+def smart_prefix_match(name: str, prefix: str) -> bool:
+    """Return whether *name* starts with *prefix*, smartcase-style.
+
+    If *prefix* contains an uppercase character the match is
+    case-sensitive, otherwise it is case-insensitive.  This mirrors the
+    behaviour of editors such as Vim and Neovim.
+    """
+    if prefix == prefix.lower():
+        return name.lower().startswith(prefix)
+    return name.startswith(prefix)
+
+
 def THEME(**kwargs):
     # Not cached: the user can modify the theme inside the interactive session.
     return _colorize.get_theme(**kwargs).syntax

@@ -8,6 +8,8 @@ import rlcompleter
 import keyword
 import types
 
+from .utils import smart_prefix_match
+
 lazy from typing import Any
 lazy from _colorize import Theme
 
@@ -176,8 +178,10 @@ class Completer(rlcompleter.Completer):
         words = sorted(words)
         while True:
             for word in words:
+                # Attribute names are matched smartcase-style: a lowercase
+                # stem also matches CamelCase class and function names.
                 if (
-                    word[:n] == attr
+                    smart_prefix_match(word, attr)
                     and not (noprefix and word[:n+1] == noprefix)
                 ):
                     value = safe_getattr(thisobject, word)

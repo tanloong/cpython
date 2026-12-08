@@ -24,6 +24,7 @@ import re
 from . import commands, console, reader
 from .render import RenderLine, ScreenOverlay
 from .reader import Reader
+from .utils import smart_prefix_match
 
 
 # types
@@ -198,7 +199,11 @@ class complete(commands.Command):
             r.insert(completion)
         else:
             clean_completions = [stripcolor(word) for word in completions]
-            p = prefix(clean_completions, len(stem))
+            common = prefix(clean_completions, len(stem))
+            # Completions may differ from the stem in case (smartcase
+            # matching), so extend the typed stem instead of replacing it
+            # with the spelling of the first completion.
+            p = stem + common[len(stem):]
             if p:
                 stem_len = len(stem)
                 del r.buffer[r.pos - stem_len:r.pos]
@@ -247,7 +252,7 @@ class self_insert(commands.self_insert):
                 r.cmpltn_reset()
             else:
                 completions = [w for w in r.cmpltn_menu_choices
-                               if stripcolor(w).startswith(stem)]
+                               if smart_prefix_match(stripcolor(w), stem)]
                 if completions:
                     r.cmpltn_menu, r.cmpltn_menu_end = build_menu(
                         r.console, completions, 0,
