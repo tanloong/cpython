@@ -23,6 +23,11 @@ on:
 permissions:
   contents: read
 
+env:
+  # Required by `install-emscripten`; the upstream CI job also points this at
+  # a cached directory, a fresh install per run is fine for a demo.
+  PY_EMSDK_CACHE: ${{ runner.temp }}/emsdk-cache
+
 concurrency:
   group: pyrepl-web-demo
   cancel-in-progress: true
