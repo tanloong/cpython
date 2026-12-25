@@ -17,14 +17,7 @@ control capabilities.
 Since Python 3.13, a new interactive shell is used by default.
 This one supports color, multiline editing, history browsing, and
 paste mode.  To disable color, see :ref:`using-on-controlling-color` for
-details.
-
-When using the new interactive shell, exit the shell by typing :kbd:`exit`
-or :kbd:`quit`. Adding call parentheses after those commands is not
-required.
-
-If the new interactive shell is not desired, it can be disabled via
-the :envvar:`PYTHON_BASIC_REPL` environment variable.
+details.  The following shortcuts are available in the new interative shell:
 
 .. list-table::
    :header-rows: 1
@@ -87,6 +80,13 @@ the :envvar:`PYTHON_BASIC_REPL` environment variable.
      - Transpose with previous character (for example, swap ``o`` in ``improt`` to make ``import``)
    * - :kbd:`Alt+<digit>`
      - Repeat command N times (for example, move left N characters)
+
+When using the new interactive shell, exit the shell by typing :kbd:`exit`
+or :kbd:`quit`. Adding call parentheses after those commands is not
+required.
+
+If the new interactive shell is not desired, it can be disabled via
+the :envvar:`PYTHON_BASIC_REPL` environment variable.
 
 .. _tut-error:
 
