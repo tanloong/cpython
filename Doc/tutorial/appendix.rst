@@ -110,17 +110,17 @@ the :envvar:`PYTHON_BASIC_REPL` environment variable.
      - Enter help mode
      - Feature
    * - :kbd:`Ctrl+Y`
-     - Use after any *deletion* command
-     - Paste (yank) previously "killed" text
+     - Paste (yank) previously "killed" text. Use after any *deletion* command
+     -
    * - :kbd:`Alt+Y`
-     - Press repeatedly after ``Ctrl+Y``
-     - Cycle through "kill ring"
+     - Cycle through "kill ring". Press repeatedly after ``Ctrl+Y``
+     -
    * - :kbd:`Ctrl+T`
-     - Swap ``o`` in ``improt`` to make ``import``
-     - Transpose with previous character
+     - Transpose with previous character (for example, swap ``o`` in ``improt`` to make ``import``)
+     -
    * - :kbd:`Alt+<digit>`
-     - Moving left N characters
-     - Repeat command N times
+     - Repeat command N times (for example, moving left N characters)
+     -
 
 .. _tut-error:
 
