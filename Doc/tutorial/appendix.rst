@@ -119,7 +119,7 @@ the :envvar:`PYTHON_BASIC_REPL` environment variable.
      - Transpose with previous character (for example, swap ``o`` in ``improt`` to make ``import``)
      -
    * - :kbd:`Alt+<digit>`
-     - Repeat command N times (for example, moving left N characters)
+     - Repeat command N times (for example, move left N characters)
      -
 
 .. _tut-error:
