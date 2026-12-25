@@ -66,12 +66,12 @@ details.  The following shortcuts are available in the new interative shell:
      - Delete to start of word
    * - :kbd:`Alt+D`
      - Delete to end of word
+   * - :kbd:`F1`
+     - Enter the interactive help browser :mod:`pydoc`
    * - :kbd:`F2`
      - Enter history mode for browsing command-line history with neither output nor the :term:`>>>` and :term:`...` prompts
    * - :kbd:`F3`
      - Enter paste mode, which makes pasting larger blocks of code easier; press :kbd:`F3` again to return to the regular prompt
-   * - :kbd:`F1`
-     - Enter the interactive help browser :mod:`pydoc`
    * - :kbd:`Ctrl+Y`
      - Paste (yank) previously "killed" text; use after any *deletion* command
    * - :kbd:`Alt+Y`
