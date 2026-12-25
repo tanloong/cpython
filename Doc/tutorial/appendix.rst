@@ -93,7 +93,7 @@ the :envvar:`PYTHON_BASIC_REPL` environment variable.
    * - :kbd:`Ctrl+A`
      - Navigation
      - Go to beginning of line
-     - Linux/Mac
+     - All
    * - :kbd:`Ctrl+E`
      - Navigation
      - Go to end of line
