@@ -48,9 +48,9 @@ the :envvar:`PYTHON_BASIC_REPL` environment variable.
    * - :kbd:`Ctrl+C`
      - Cancel / interrupt
    * - :kbd:`Ctrl+D`
-     - Exit REPL (Sends EOF) (Works on Linux/Mac)
+     - Exit REPL (sends EOF; works on Linux/Mac)
    * - :kbd:`Ctrl+Z`
-     - Exit REPL (Sends EOF) (Works on Windows)
+     - Exit REPL (sends EOF; works on Windows)
    * - :kbd:`Tab`
      - Autocompletion
    * - :kbd:`Alt+Enter`
@@ -76,7 +76,7 @@ the :envvar:`PYTHON_BASIC_REPL` environment variable.
    * - :kbd:`F2`
      - Enter history mode for browsing command-line history with neither output nor the :term:`>>>` and :term:`...` prompts
    * - :kbd:`F3`
-     - Enter paste mode, which makes pasting larger blocks of code easier; press :kbd:`F3` to return to the regular prompt
+     - Enter paste mode, which makes pasting larger blocks of code easier; press :kbd:`F3` again to return to the regular prompt
    * - :kbd:`F1`
      - Enter the interactive help browser :mod:`pydoc`
    * - :kbd:`Ctrl+Y`
