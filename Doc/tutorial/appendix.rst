@@ -99,16 +99,16 @@ the :envvar:`PYTHON_BASIC_REPL` environment variable.
      - Enter history mode for browsing command-line history with neither output nor the :term:`>>>` and :term:`...` prompts
      - Feature
    * - :kbd:`F3`
-     - Enter paste mode, which makes pasting larger blocks of code easier. Press :kbd:`F3` to return to the regular prompt
+     - Enter paste mode, which makes pasting larger blocks of code easier; press :kbd:`F3` to return to the regular prompt
      - Feature
    * - :kbd:`F1`
      - Enter the interactive help browser :mod:`pydoc`
      - Feature
    * - :kbd:`Ctrl+Y`
-     - Paste (yank) previously "killed" text. Use after any *deletion* command
+     - Paste (yank) previously "killed" text; use after any *deletion* command
      -
    * - :kbd:`Alt+Y`
-     - Cycle through "kill ring". Press repeatedly after ``Ctrl+Y``
+     - Cycle through "kill ring"; press repeatedly after ``Ctrl+Y``
      -
    * - :kbd:`Ctrl+T`
      - Transpose with previous character (for example, swap ``o`` in ``improt`` to make ``import``)
