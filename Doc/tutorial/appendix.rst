@@ -35,92 +35,92 @@ the :envvar:`PYTHON_BASIC_REPL` environment variable.
    :header-rows: 1
 
    * - Shortcut
-     - Type
      - Action
+     - Type
    * - :kbd:`Left`
-     - Navigation
      - Go left one character
+     - Navigation
    * - :kbd:`Right`
-     - Navigation
      - Go right one character
+     - Navigation
    * - :kbd:`Up`
-     - Navigation
      - Previous block or line
+     - Navigation
    * - :kbd:`Down`
-     - Navigation
      - Next block or line
+     - Navigation
    * - :kbd:`Ctrl+P`
-     - Navigation
      - Previous block
+     - Navigation
    * - :kbd:`Ctrl+N`
-     - Navigation
      - Next block
+     - Navigation
    * - :kbd:`Ctrl+L`
-     - Feature
      - Clear screen
+     - Feature
    * - :kbd:`Ctrl+C`
-     - Feature
      - Cancel / interrupt
+     - Feature
    * - :kbd:`Ctrl+D`
-     - Exit
      - Exit REPL (Sends EOF) (Works on Linux/Mac)
-   * - :kbd:`Ctrl+Z`
      - Exit
+   * - :kbd:`Ctrl+Z`
      - Exit REPL (Sends EOF) (Works on Windows)
+     - Exit
    * - :kbd:`Tab`
-     - Feature
      - Autocompletion
+     - Feature
    * - :kbd:`Alt+Enter`
-     - Feature
      - Run current code block
+     - Feature
    * - :kbd:`Ctrl+R`
-     - Feature
      - Search upward in history
+     - Feature
    * - :kbd:`Ctrl+A`
-     - Navigation
      - Go to beginning of line
+     - Navigation
    * - :kbd:`Ctrl+E`
-     - Navigation
      - Go to end of line
+     - Navigation
    * - :kbd:`Ctrl+K`
-     - Deletion
      - Delete to end of line
+     - Deletion
    * - :kbd:`Ctrl+U`
-     - Deletion
      - Delete to start of line
+     - Deletion
    * - :kbd:`Ctrl+Left`
-     - Navigation
      - Go back one word
-   * - :kbd:`Ctrl+Right`
      - Navigation
+   * - :kbd:`Ctrl+Right`
      - Go forward one word
+     - Navigation
    * - :kbd:`Alt+Backspace`
-     - Deletion
      - Delete to start of word
-   * - :kbd:`Alt+D`
      - Deletion
+   * - :kbd:`Alt+D`
      - Delete to end of word
+     - Deletion
    * - :kbd:`F2`
-     - Feature
      - Enter history mode
+     - Feature
    * - :kbd:`F3`
-     - Feature
      - Enter paste/edit mode
-   * - :kbd:`F1`
      - Feature
+   * - :kbd:`F1`
      - Enter help mode
+     - Feature
    * - :kbd:`Ctrl+Y`
-     - Paste (yank) previously "killed" text
      - Use after any *deletion* command
+     - Paste (yank) previously "killed" text
    * - :kbd:`Alt+Y`
-     - Cycle through "kill ring"
      - Press repeatedly after ``Ctrl+Y``
+     - Cycle through "kill ring"
    * - :kbd:`Ctrl+T`
-     - Transpose with previous character
      - Swap ``o`` in ``improt`` to make ``import``
+     - Transpose with previous character
    * - :kbd:`Alt+<digit>`
-     - Repeat command N times
      - Moving left N characters
+     - Repeat command N times
 
 .. _tut-error:
 
