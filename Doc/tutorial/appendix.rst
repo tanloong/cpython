@@ -31,91 +31,62 @@ the :envvar:`PYTHON_BASIC_REPL` environment variable.
 
    * - Shortcut
      - Action
-     - Type
    * - :kbd:`Left`
      - Go left one character
-     - Navigation
    * - :kbd:`Right`
      - Go right one character
-     - Navigation
    * - :kbd:`Up`
      - Previous block or line
-     - Navigation
    * - :kbd:`Down`
      - Next block or line
-     - Navigation
    * - :kbd:`Ctrl+P`
      - Previous block
-     - Navigation
    * - :kbd:`Ctrl+N`
      - Next block
-     - Navigation
    * - :kbd:`Ctrl+L`
      - Clear screen
-     - Feature
    * - :kbd:`Ctrl+C`
      - Cancel / interrupt
-     - Feature
    * - :kbd:`Ctrl+D`
      - Exit REPL (Sends EOF) (Works on Linux/Mac)
-     - Exit
    * - :kbd:`Ctrl+Z`
      - Exit REPL (Sends EOF) (Works on Windows)
-     - Exit
    * - :kbd:`Tab`
      - Autocompletion
-     - Feature
    * - :kbd:`Alt+Enter`
      - Run current code block
-     - Feature
    * - :kbd:`Ctrl+R`
      - Search upward in history
-     - Feature
    * - :kbd:`Ctrl+A`
      - Go to beginning of line
-     - Navigation
    * - :kbd:`Ctrl+E`
      - Go to end of line
-     - Navigation
    * - :kbd:`Ctrl+K`
      - Delete to end of line
-     - Deletion
    * - :kbd:`Ctrl+U`
      - Delete to start of line
-     - Deletion
    * - :kbd:`Ctrl+Left`
      - Go back one word
-     - Navigation
    * - :kbd:`Ctrl+Right`
      - Go forward one word
-     - Navigation
    * - :kbd:`Alt+Backspace`
      - Delete to start of word
-     - Deletion
    * - :kbd:`Alt+D`
      - Delete to end of word
-     - Deletion
    * - :kbd:`F2`
      - Enter history mode for browsing command-line history with neither output nor the :term:`>>>` and :term:`...` prompts
-     - Feature
    * - :kbd:`F3`
      - Enter paste mode, which makes pasting larger blocks of code easier; press :kbd:`F3` to return to the regular prompt
-     - Feature
    * - :kbd:`F1`
      - Enter the interactive help browser :mod:`pydoc`
-     - Feature
    * - :kbd:`Ctrl+Y`
      - Paste (yank) previously "killed" text; use after any *deletion* command
-     -
    * - :kbd:`Alt+Y`
      - Cycle through "kill ring"; press repeatedly after ``Ctrl+Y``
-     -
    * - :kbd:`Ctrl+T`
      - Transpose with previous character (for example, swap ``o`` in ``improt`` to make ``import``)
-     -
    * - :kbd:`Alt+<digit>`
      - Repeat command N times (for example, move left N characters)
-     -
 
 .. _tut-error:
 
