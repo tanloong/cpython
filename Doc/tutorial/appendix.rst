@@ -17,12 +17,7 @@ control capabilities.
 Since Python 3.13, a new interactive shell is used by default.
 This one supports color, multiline editing, history browsing, and
 paste mode.  To disable color, see :ref:`using-on-controlling-color` for
-details.  Function keys provide some additional functionality.
-:kbd:`F1` enters the interactive help browser :mod:`pydoc`.
-:kbd:`F2` allows for browsing command-line history with neither output nor the
-:term:`>>>` and :term:`...` prompts. :kbd:`F3` enters "paste mode", which
-makes pasting larger blocks of code easier. Press :kbd:`F3` to return to
-the regular prompt.
+details.
 
 When using the new interactive shell, exit the shell by typing :kbd:`exit`
 or :kbd:`quit`. Adding call parentheses after those commands is not
@@ -101,13 +96,13 @@ the :envvar:`PYTHON_BASIC_REPL` environment variable.
      - Delete to end of word
      - Deletion
    * - :kbd:`F2`
-     - Enter history mode
+     - Enter history mode for browsing command-line history with neither output nor the :term:`>>>` and :term:`...` prompts
      - Feature
    * - :kbd:`F3`
-     - Enter paste/edit mode
+     - Enter paste mode, which makes pasting larger blocks of code easier. Press :kbd:`F3` to return to the regular prompt
      - Feature
    * - :kbd:`F1`
-     - Enter help mode
+     - Enter the interactive help browser :mod:`pydoc`
      - Feature
    * - :kbd:`Ctrl+Y`
      - Paste (yank) previously "killed" text. Use after any *deletion* command
