@@ -49,7 +49,9 @@ details.  The following shortcuts are available in the new interative shell:
    * - :kbd:`Alt+Enter`
      - Run current code block
    * - :kbd:`Ctrl+R`
-     - Search upward in history
+     - Search backward in history
+   * - :kbd:`Ctrl+S`
+     - Search forward in history
    * - :kbd:`Ctrl+A`
      - Go to beginning of line
    * - :kbd:`Ctrl+E`
