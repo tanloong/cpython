@@ -64,30 +64,30 @@ details.  The following shortcuts are available in the new interactive shell:
      - Go to beginning of line
    * - :kbd:`Ctrl+E` / :kbd:`End`
      - Go to end of line
-   * - :kbd:`Ctrl+K`
-     - Delete to end of line
-   * - :kbd:`Ctrl+U`
-     - Delete to start of line
    * - :kbd:`Ctrl+Left` / :kbd:`Alt+B`
      - Go back one word
    * - :kbd:`Ctrl+Right` / :kbd:`Alt+F`
      - Go forward one word
-   * - :kbd:`Alt+Backspace`
-     - Delete to start of word
-   * - :kbd:`Alt+D`
-     - Delete to end of word
    * - :kbd:`Backspace` / :kbd:`Ctrl+H`
      - Delete the character to the left
-   * - :kbd:`Ctrl+W`
-     - Delete the word to the left
    * - :kbd:`F1`
      - Enter the interactive help browser :mod:`pydoc`
    * - :kbd:`F2`
      - Enter history mode for browsing command-line history with neither output nor the :term:`>>>` and :term:`...` prompts
    * - :kbd:`F3`
      - Enter paste mode, which makes pasting larger blocks of code easier; press :kbd:`F3` again to return to the regular prompt
+   * - :kbd:`Ctrl+K`
+     - Kill to end of line
+   * - :kbd:`Ctrl+U`
+     - Kill to start of line
+   * - :kbd:`Alt+Backspace`
+     - Kill to start of word
+   * - :kbd:`Alt+D`
+     - Kill to end of word
+   * - :kbd:`Ctrl+W`
+     - Kill the word to the left
    * - :kbd:`Ctrl+Y`
-     - Paste (yank) previously "killed" text; use after any *deletion* command
+     - Paste (yank) previously "killed" text; use after a *kill* command
    * - :kbd:`Alt+Y`
      - Cycle through "kill ring"; press repeatedly after :kbd:`Ctrl+Y`
    * - :kbd:`Alt+.` / :kbd:`Alt+_`
