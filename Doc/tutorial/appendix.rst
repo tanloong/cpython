@@ -53,9 +53,9 @@ details.  The following shortcuts are available in the new interactive shell:
    * - :kbd:`Ctrl+S`
      - Search forward in history
    * - :kbd:`PageUp`
-     - Search backward in history for entries starting with the current line up to the cursor
+     - Search backward in history for a block with any line starting with the current line up to the cursor
    * - :kbd:`PageDown`
-     - Search forward in history for entries starting with the current line up to the cursor
+     - Search forward in history for a block with any line starting with the current line up to the cursor
    * - :kbd:`Alt+R`
      - Restore a command recalled with :kbd:`Up` or :kbd:`Ctrl+R` to its original text, discarding any edits
    * - :kbd:`Ctrl+O`
