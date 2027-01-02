@@ -65,9 +65,9 @@ details.  The following shortcuts are available in the new interactive shell:
    * - :kbd:`Ctrl+E` / :kbd:`End`
      - Go to end of line
    * - :kbd:`Ctrl+Left` / :kbd:`Alt+B`
-     - Go back one word
+     - Go left one word
    * - :kbd:`Ctrl+Right` / :kbd:`Alt+F`
-     - Go forward one word
+     - Go right one word
    * - :kbd:`Backspace`
      - Delete the character to the left; at the start of an indented line, remove one indentation level
    * - :kbd:`Ctrl+H`
