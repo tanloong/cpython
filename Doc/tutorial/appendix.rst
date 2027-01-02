@@ -17,7 +17,7 @@ control capabilities.
 Since Python 3.13, a new interactive shell is used by default.
 This one supports color, multiline editing, history browsing, and
 paste mode.  To disable color, see :ref:`using-on-controlling-color` for
-details.  The following shortcuts are available in the new interative shell:
+details.  The following shortcuts are available in the new interactive shell:
 
 .. list-table::
    :header-rows: 1
@@ -29,9 +29,9 @@ details.  The following shortcuts are available in the new interative shell:
    * - :kbd:`Right` / :kbd:`Ctrl+F`
      - Go right one character
    * - :kbd:`Up`
-     - Previous block or line
+     - Go up one line, or recall previous block at the first line
    * - :kbd:`Down`
-     - Next block or line
+     - Go down one line, or recall next block at the last line
    * - :kbd:`Ctrl+P`
      - Previous block
    * - :kbd:`Ctrl+N`
