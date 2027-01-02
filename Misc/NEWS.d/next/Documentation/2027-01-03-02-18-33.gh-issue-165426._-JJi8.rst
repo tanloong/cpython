@@ -1,0 +1,1 @@
+Document keyboard shortcuts in the new :term:`REPL` (:mod:`!_pyrepl`).
