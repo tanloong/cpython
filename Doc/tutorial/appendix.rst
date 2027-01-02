@@ -24,9 +24,9 @@ details.  The following shortcuts are available in the new interative shell:
 
    * - Shortcut
      - Action
-   * - :kbd:`Left`
+   * - :kbd:`Left` / :kbd:`Ctrl+B`
      - Go left one character
-   * - :kbd:`Right`
+   * - :kbd:`Right` / :kbd:`Ctrl+F`
      - Go right one character
    * - :kbd:`Up`
      - Previous block or line
@@ -52,17 +52,17 @@ details.  The following shortcuts are available in the new interative shell:
      - Search backward in history
    * - :kbd:`Ctrl+S`
      - Search forward in history
-   * - :kbd:`Ctrl+A`
+   * - :kbd:`Ctrl+A` / :kbd:`Home`
      - Go to beginning of line
-   * - :kbd:`Ctrl+E`
+   * - :kbd:`Ctrl+E` / :kbd:`End`
      - Go to end of line
    * - :kbd:`Ctrl+K`
      - Delete to end of line
    * - :kbd:`Ctrl+U`
      - Delete to start of line
-   * - :kbd:`Ctrl+Left`
+   * - :kbd:`Ctrl+Left` / :kbd:`Alt+B`
      - Go back one word
-   * - :kbd:`Ctrl+Right`
+   * - :kbd:`Ctrl+Right` / :kbd:`Alt+F`
      - Go forward one word
    * - :kbd:`Alt+Backspace`
      - Delete to start of word
