@@ -68,6 +68,8 @@ details.  The following shortcuts are available in the new interactive shell:
      - Go back one word
    * - :kbd:`Ctrl+Right` / :kbd:`Alt+F`
      - Go forward one word
+   * - :kbd:`Backspace`
+     - Delete the character to the left; at the start of an indented line, remove one indentation level
    * - :kbd:`Ctrl+H`
      - Delete the character to the left
    * - :kbd:`F1`
