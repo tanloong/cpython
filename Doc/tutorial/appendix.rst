@@ -93,7 +93,7 @@ details.  The following shortcuts are available in the new interactive shell:
    * - :kbd:`Alt+.` / :kbd:`Alt+_`
      - Insert the last whitespace-separated word from the previous history block; press again for earlier blocks
    * - :kbd:`Ctrl+T`
-     - Transpose with previous character (for example, swap ``o`` in ``improt`` to make ``import``)
+     - Transpose the characters before and after the cursor (for example, with the cursor between ``r`` and ``o`` in ``improt``, swap them to make ``import``)
    * - :kbd:`Alt+<digit>`
      - Repeat the next command N times (for example, press :kbd:`Alt+3` then :kbd:`Left` to move left three characters)
 
