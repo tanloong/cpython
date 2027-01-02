@@ -59,7 +59,7 @@ details.  The following shortcuts are available in the new interactive shell:
    * - :kbd:`Alt+R`
      - Restore the current history block to its original text, discarding any edits
    * - :kbd:`Ctrl+O`
-     - Run the current command and recall the next history entry; only recalls a next entry when the current command was recalled from history, otherwise it just runs the current command
+     - Run the current block and recall the next history block; only recalls a next block when the current block was recalled from history, otherwise it just runs the current block
    * - :kbd:`Ctrl+A` / :kbd:`Home`
      - Go to beginning of line
    * - :kbd:`Ctrl+E` / :kbd:`End`
@@ -91,7 +91,7 @@ details.  The following shortcuts are available in the new interactive shell:
    * - :kbd:`Alt+Y`
      - Cycle through "kill ring"; press repeatedly after :kbd:`Ctrl+Y`
    * - :kbd:`Alt+.` / :kbd:`Alt+_`
-     - Insert the last whitespace-separated word from the previous history entry; press again for earlier entries
+     - Insert the last whitespace-separated word from the previous history block; press again for earlier blocks
    * - :kbd:`Ctrl+T`
      - Transpose with previous character (for example, swap ``o`` in ``improt`` to make ``import``)
    * - :kbd:`Alt+<digit>`
