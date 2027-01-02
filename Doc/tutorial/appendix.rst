@@ -57,7 +57,7 @@ details.  The following shortcuts are available in the new interactive shell:
    * - :kbd:`PageDown`
      - Search forward in history for a block with any line starting with the current line up to the cursor
    * - :kbd:`Alt+R`
-     - Restore a command recalled with :kbd:`Up` or :kbd:`Ctrl+R` to its original text, discarding any edits
+     - Restore the current history block to its original text, discarding any edits
    * - :kbd:`Ctrl+O`
      - Run the current command and recall the next history entry; only recalls a next entry when the current command was recalled from history, otherwise it just runs the current command
    * - :kbd:`Ctrl+A` / :kbd:`Home`
