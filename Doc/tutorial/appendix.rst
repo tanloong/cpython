@@ -81,7 +81,7 @@ details.  The following shortcuts are available in the new interative shell:
    * - :kbd:`Ctrl+T`
      - Transpose with previous character (for example, swap ``o`` in ``improt`` to make ``import``)
    * - :kbd:`Alt+<digit>`
-     - Repeat command N times (for example, move left N characters)
+     - Repeat the next command N times (for example, press :kbd:`Alt+3` then :kbd:`Left` to move left three characters)
 
 When using the new interactive shell, exit the shell by typing :kbd:`exit`
 or :kbd:`quit`. Adding call parentheses after those commands is not
