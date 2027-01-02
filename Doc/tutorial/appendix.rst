@@ -61,7 +61,7 @@ details.  The following shortcuts are available in the new interactive shell:
    * - :kbd:`Ctrl+O`
      - Run the current block and recall the next history block; only recalls a next block when the current block was recalled from history, otherwise it just runs the current block
    * - :kbd:`Ctrl+A` / :kbd:`Home`
-     - Go to beginning of line
+     - Go to start of line
    * - :kbd:`Ctrl+E` / :kbd:`End`
      - Go to end of line
    * - :kbd:`Ctrl+Left` / :kbd:`Alt+B`
