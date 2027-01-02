@@ -41,7 +41,7 @@ details.  The following shortcuts are available in the new interactive shell:
    * - :kbd:`Ctrl+C`
      - Cancel / interrupt
    * - :kbd:`Ctrl+D`
-     - Exit REPL on an empty line (sends EOF; works on Linux/Mac); otherwise delete the character to the right
+     - Exit REPL on an empty line (sends EOF); otherwise delete the character to the right
    * - :kbd:`Ctrl+Z` + :kbd:`Enter`
      - Exit REPL (sends EOF; works on Windows)
    * - :kbd:`Tab`
