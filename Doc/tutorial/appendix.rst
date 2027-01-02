@@ -68,7 +68,7 @@ details.  The following shortcuts are available in the new interactive shell:
      - Go back one word
    * - :kbd:`Ctrl+Right` / :kbd:`Alt+F`
      - Go forward one word
-   * - :kbd:`Backspace` / :kbd:`Ctrl+H`
+   * - :kbd:`Ctrl+H`
      - Delete the character to the left
    * - :kbd:`F1`
      - Enter the interactive help browser :mod:`pydoc`
