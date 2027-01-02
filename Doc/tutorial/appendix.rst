@@ -52,6 +52,14 @@ details.  The following shortcuts are available in the new interative shell:
      - Search backward in history
    * - :kbd:`Ctrl+S`
      - Search forward in history
+   * - :kbd:`PageUp`
+     - Search backward in history for entries starting with the current line up to the cursor
+   * - :kbd:`PageDown`
+     - Search forward in history for entries starting with the current line up to the cursor
+   * - :kbd:`Alt+R`
+     - Restore a command recalled with :kbd:`Up` or :kbd:`Ctrl+R` to its original text, discarding any edits
+   * - :kbd:`Ctrl+O`
+     - Run the current command and recall the next history entry; only recalls a next entry when the current command was recalled from history, otherwise it just runs the current command
    * - :kbd:`Ctrl+A` / :kbd:`Home`
      - Go to beginning of line
    * - :kbd:`Ctrl+E` / :kbd:`End`
@@ -68,6 +76,10 @@ details.  The following shortcuts are available in the new interative shell:
      - Delete to start of word
    * - :kbd:`Alt+D`
      - Delete to end of word
+   * - :kbd:`Backspace` / :kbd:`Ctrl+H`
+     - Delete the character to the left
+   * - :kbd:`Ctrl+W`
+     - Delete the word to the left
    * - :kbd:`F1`
      - Enter the interactive help browser :mod:`pydoc`
    * - :kbd:`F2`
@@ -77,7 +89,9 @@ details.  The following shortcuts are available in the new interative shell:
    * - :kbd:`Ctrl+Y`
      - Paste (yank) previously "killed" text; use after any *deletion* command
    * - :kbd:`Alt+Y`
-     - Cycle through "kill ring"; press repeatedly after ``Ctrl+Y``
+     - Cycle through "kill ring"; press repeatedly after :kbd:`Ctrl+Y`
+   * - :kbd:`Alt+.` / :kbd:`Alt+_`
+     - Insert the last whitespace-separated word from the previous history entry; press again for earlier entries
    * - :kbd:`Ctrl+T`
      - Transpose with previous character (for example, swap ``o`` in ``improt`` to make ``import``)
    * - :kbd:`Alt+<digit>`
